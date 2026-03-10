@@ -1,0 +1,170 @@
+# Crypto-RL-Trading-Portfolio
+
+## Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+
+## C extensions
+*.so
+
+## Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+## PyInstaller
+*.manifest
+*.spec
+
+## Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+## Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+pytest_debug.log
+
+## Jupyter Notebook
+.ipynb_checkpoints/
+*.ipynb_checkpoints/
+*.ipynb
+
+## IPython
+profile_default/
+ipython_config.py
+
+## Environment
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+.python-version
+Pipfile.lock
+
+## Spyder project settings
+.spyderproject
+.spyproject
+
+## PyCharm
+.idea/
+*.iml
+
+## VS Code
+.vscode/
+*.code-workspace
+
+## Data files (large files)
+data/raw/*.csv
+data/processed/*.csv
+data/*.csv
+*.parquet
+*.h5
+*.hdf5
+
+## Model weights (large files)
+checkpoints/*.zip
+checkpoints/*.pkl
+checkpoints/**/*.zip
+models/*.h5
+models/*.pt
+models/*.pth
+models/*.ckpt
+*.onnx
+saved_models/
+
+## TensorBoard logs
+logs/
+tensorboard/
+runs/
+tb_logs/
+
+## Matplotlib figures
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.svg
+!docs/images/*.png
+!docs/images/*.svg
+
+## Reports (auto-generated)
+reports/*.json
+reports/*.md
+reports/*.html
+reports/*.png
+
+## OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+## Temporary files
+*.tmp
+*.temp
+*.bak
+*.swp
+*~
+\#*\#
+.\#*
+
+## Secrets / API keys
+.env
+.env.*
+*.pem
+*.key
+secrets/
+keyAPI/
+
+## Docker
+docker-compose.override.yml
+.docker/
+
+## Misc
+*.log
+*.out
+*.pid
+*.seed
+*.pid.lock
+
+## Custom exclusions
+_backtest_temp.csv
+experiments/
+scratch/
+debug/

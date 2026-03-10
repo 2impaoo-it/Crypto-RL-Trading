@@ -1,0 +1,101 @@
+# =============================================================================
+# PPO Configuration for Crypto Trading
+# =============================================================================
+# Training hyperparameters and environment settings
+
+# -----------------------------------------------------------------------------
+# Environment Settings
+# -----------------------------------------------------------------------------
+environment:
+  initial_balance: 10000.0 # Starting capital (USD)
+  commission: 0.0001 # Transaction fee (0.01%)
+  max_position: 1.0 # Maximum position size (100%)
+  lookback_window: 50 # Observation window size
+
+# -----------------------------------------------------------------------------
+# Data Settings
+# -----------------------------------------------------------------------------
+data:
+  train_file: "data/processed/train.csv"
+  val_file: "data/processed/val.csv"
+  test_file: "data/processed/test.csv"
+  symbol: "BTC-USD"
+  interval: "1d"
+
+# -----------------------------------------------------------------------------
+# PPO Hyperparameters
+# -----------------------------------------------------------------------------
+ppo:
+  learning_rate: 0.0003 # Adam learning rate
+  gamma: 0.99 # Discount factor
+  eps_clip: 0.2 # PPO clipping parameter
+  k_epochs: 4 # PPO update epochs
+  entropy_coef: 0.01 # Entropy bonus coefficient
+  value_coef: 0.5 # Value loss coefficient
+  max_grad_norm: 0.5 # Gradient clipping norm
+  gae_lambda: 0.95 # GAE lambda
+
+# -----------------------------------------------------------------------------
+# Network Architecture
+# -----------------------------------------------------------------------------
+network:
+  hidden_dims: [256, 128, 64] # MLP hidden layer sizes
+  lstm_hidden_size: 256 # LSTM hidden dimension
+  n_lstm_layers: 1 # Number of LSTM layers
+  dropout: 0.2 # Dropout rate
+
+# -----------------------------------------------------------------------------
+# Training Settings
+# -----------------------------------------------------------------------------
+training:
+  total_timesteps: 500000 # Total training timesteps
+  n_steps: 2048 # Steps per update
+  batch_size: 64 # Minibatch size
+  n_epochs: 10 # Training epochs per update
+
+  # Checkpointing
+  save_freq: 10000 # Save checkpoint every N steps
+  eval_freq: 5000 # Evaluate every N steps
+
+  # Early stopping
+  patience: 50 # Stop if no improvement for N evaluations
+  min_delta: 0.001 # Minimum improvement threshold
+
+# -----------------------------------------------------------------------------
+# Curriculum Learning
+# -----------------------------------------------------------------------------
+curriculum:
+  enabled: true
+  phases:
+    - name: "Phase 1 - Basic"
+      difficulty: 1
+      timesteps: 100000
+      description: "Learn basic trading mechanics without fees"
+
+    - name: "Phase 2 - Strategy"
+      difficulty: 2
+      timesteps: 200000
+      description: "Learn strategic trading with low fees"
+
+    - name: "Phase 3 - Pro"
+      difficulty: 3
+      timesteps: 200000
+      description: "Full complexity trading environment"
+
+# -----------------------------------------------------------------------------
+# Logging Settings
+# -----------------------------------------------------------------------------
+logging:
+  tensorboard_dir: "logs/tensorboard"
+  log_dir: "logs"
+  checkpoint_dir: "checkpoints"
+  verbose: true
+  log_interval: 100 # Log every N episodes
+
+# -----------------------------------------------------------------------------
+# Evaluation Settings
+# -----------------------------------------------------------------------------
+evaluation:
+  n_eval_episodes: 10 # Episodes for evaluation
+  deterministic: true # Use deterministic policy
+  render: false # Render environment

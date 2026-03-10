@@ -1,0 +1,74 @@
+version: "3.8"
+
+services:
+  # Main Application
+  crypto-rl-trader:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: crypto-rl-trader
+    volumes:
+      - ./data:/app/data
+      - ./checkpoints:/app/checkpoints
+      - ./reports:/app/reports
+      - ./logs:/app/logs
+    environment:
+      - PYTHONUNBUFFERED=1
+      - TF_CPP_MIN_LOG_LEVEL=2
+      - CUDA_VISIBLE_DEVICES=0
+    ports:
+      - "6006:6006" # TensorBoard
+    command: python train_curriculum.py --phase 1 --timesteps 100000
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
+  # Jupyter Lab for experimentation
+  jupyter:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: crypto-rl-jupyter
+    volumes:
+      - ./:/app
+    ports:
+      - "8888:8888"
+    command: jupyter lab --ip=0.0.0.0 --port=8888 --no-browser --allow-root --NotebookApp.token=''
+    profiles:
+      - dev
+
+  # TensorBoard for monitoring
+  tensorboard:
+    image: tensorflow/tensorflow:2.15.0
+    container_name: crypto-rl-tensorboard
+    volumes:
+      - ./logs:/logs
+    ports:
+      - "6007:6006"
+    command: tensorboard --logdir=/logs --bind_all
+    profiles:
+      - monitoring
+
+  # Quickstart demo (no training, just evaluation)
+  quickstart:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: crypto-rl-quickstart
+    volumes:
+      - ./data:/app/data:ro
+      - ./checkpoints:/app/checkpoints:ro
+      - ./reports:/app/reports
+    command: python quickstart.py
+    profiles:
+      - demo
+
+volumes:
+  data:
+  checkpoints:
+  reports:
+  logs:
